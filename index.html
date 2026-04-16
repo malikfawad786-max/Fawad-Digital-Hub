@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fawad Digital Hub | Premium Digital Tools</title>
+  <meta name="description" content="Fawad Digital Hub – premium digital tools, minimal cost, maximum power. ChatGPT, Adobe, Envato, Canva, and 700+ more.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons@v10/font/simple-icons.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #080a0c;
+      background-image: 
+        radial-gradient(circle at 5% 15%, rgba(30, 144, 255, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 95% 85%, rgba(255, 215, 0, 0.03) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(100, 150, 255, 0.02) 0%, transparent 60%);
+      color: #f0f4fa;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ========== LOADING SCREEN ========== */
+    #global-loader {
+      position: fixed;
+      inset: 0;
+      background: #050708;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.8s;
+      backdrop-filter: blur(12px);
+    }
+
+    .loader-content {
+      text-align: center;
+    }
+
+    .loader-logo {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #FFD700 0%, #FFC857 30%, #4a9eff 70%, #a0c8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 25px #3a8cff66);
+      margin-bottom: 16px;
+    }
+
+    .loader-sub {
+      font-size: 1rem;
+      letter-spacing: 10px;
+      color: #9bb5d4;
+      opacity: 0.8;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .loader-bar {
+      width: 120px;
+      height: 2px;
+      margin: 32px auto 0;
+      background: linear-gradient(90deg, transparent, #FFD700, #4a9eff, transparent);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; width: 80px; }
+      50% { opacity: 1; width: 140px; }
+    }
+
+    body.loaded #global-loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    #app-content {
+      opacity: 0;
+      transition: opacity 0.9s ease 0.2s;
+    }
+
+    body.loaded #app-content {
+      opacity: 1;
+    }
+
+    /* ========== SIDEBAR ========== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -380px;
+      width: 360px;
+      height: 100vh;
+      background: rgba(8, 14, 20, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px);
+      border-right: 1px solid rgba(255, 215, 0, 0.25);
+      box-shadow: 15px 0 50px rgba(0,0,0,0.7), 0 0 40px #1e90ff1a;
+      z-index: 9998;
+      transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      padding: 56px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 9997;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .sidebar-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      margin-top: 48px;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 28px;
+    }
+
+    .sidebar-menu a {
+      color: #eef2f8;
+      text-decoration: none;
+      font-size: 1.6rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      transition: 0.25s;
+      border-left: 4px solid transparent;
+    }
+
+    .sidebar-menu a i {
+      width: 36px;
+      color: #FFD966;
+      font-size: 1.5rem;
+    }
+
+    .sidebar-menu a:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-left: 4px solid #FFD700;
+      color: white;
+      text-shadow: 0 0 12px #1e90ff;
+      transform: translateX(8px);
+    }
+
+    /* ========== MENU TOGGLE ========== */
+    .menu-toggle-btn {
+      position: fixed;
+      top: 32px;
+      left: 32px;
+      z-index: 9999;
+      background: rgba(10, 18, 28, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #FFD966;
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px #00000060, 0 0 20px #1e90ff33;
+      transition: 0.25s;
+    }
+
+    .menu-toggle-btn:hover {
+      border-color: #FFD700;
+      box-shadow: 0 0 40px #1e90ff80;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* ========== POPUP ========== */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10001;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.3s;
+      padding: 24px;
+    }
+
+    .popup-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .popup-card {
+      max-width: 540px;
+      width: 100%;
+      background: rgba(12, 20, 30, 0.8);
+      backdrop-filter: blur(30px);
+      border: 1.5px solid rgba(255, 215, 0, 0.5);
+      border-radius: 48px;
+      padding: 52px 44px;
+      text-align: center;
+      box-shadow: 0 30px 60px #000000b0, 0 0 60px #1e90ff40;
+      transform: scale(0.95);
+      transition: transform 0.25s;
+    }
+
+    .popup-overlay.show .popup-card {
+      transform: scale(1);
+    }
+
+    .popup-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #FFD700, #FFB347, #6eb5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .popup-message {
+      color: #d6e3f5;
+      font-size: 1.25rem;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .popup-btn {
+      background: linear-gradient(145deg, #1a2a38, #0f1a24);
+      border: 1.5px solid #25D366;
+      color: white;
+      padding: 20px 40px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 0 35px #25D36640, 0 8px 20px black;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .popup-btn i {
+      font-size: 2rem;
+      color: #25D366;
+    }
+
+    .popup-btn:hover {
+      background: #1e3345;
+      box-shadow: 0 0 50px #25D366, 0 0 30px gold;
+      border-color: gold;
+    }
+
+    .popup-close {
+      margin-top: 28px;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* ========== LAYOUT ========== */
+    .full-width {
+      width: 100%;
+      max-width: 1500px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(32px, 8vw, 80px);
+      padding-right: clamp(32px, 8vw, 80px);
+    }
+
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 72px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 3.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, #FFD966, #a0c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      border-left: 8px solid #FFD700;
+      padding-left: 40px;
+      text-shadow: 0 0 30px #1e90ff55;
+      margin-bottom: 16px;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+      min-height: 85vh;
+      padding-top: 80px;
+    }
+
+    .hero-left h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(145deg, #FFD700, #ffffff, #7eb8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 28px;
+      text-shadow: 0 0 40px #1e90ff;
+    }
+
+    .hero-desc {
+      font-size: 1.5rem;
+      color: #c6daf5;
+      margin-bottom: 48px;
+      max-width: 550px;
+    }
+
+    .hero-right {
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 40px 60px -15px #000, 0 0 0 1px rgba(255,215,0,0.3), 0 0 60px #1e90ff33;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: brightness(1.05) contrast(1.05);
+    }
+
+    /* ========== TOOLS GRID ========== */
+    .tools-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 300px);
+      gap: 40px;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .tool-card {
+      background: rgba(15, 24, 34, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 36px;
+      padding: 44px 24px 32px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 20px 30px -10px #00000080;
+      cursor: pointer;
+      width: 300px;
+    }
+
+    .tool-card:hover {
+      transform: scale(1.03) translateY(-8px);
+      border-color: #FFD70080;
+      box-shadow: 0 0 40px #1e90ff60, 0 25px 35px -10px black;
+      background: rgba(25, 40, 55, 0.6);
+    }
+
+    .tool-logo {
+      font-size: 4rem;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 8px 12px #000);
+    }
+
+    .tool-name {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f0e6d2;
+    }
+
+    .more-card .tool-logo {
+      font-size: 3.2rem;
+    }
+
+    /* ========== WHY CHOOSE US SECTION ========== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 50px;
+      margin-top: 48px;
+    }
+
+    .feature-card {
+      background: rgba(15, 24, 34, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 36px;
+      padding: 48px 36px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      border-color: #FFD70060;
+      box-shadow: 0 0 30px #1e90ff33;
+    }
+
+    .feature-icon {
+      font-size: 4rem;
+      color: #FFD966;
+      margin-bottom: 28px;
+    }
+
+    .feature-card h3 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      color: #b8cef0;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    /* ========== STATS SECTION ========== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin: 60px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 40px 30px;
+      background: rgba(15, 24, 34, 0.3);
+      border-radius: 32px;
+      border: 1px solid rgba(255,215,0,0.1);
+    }
+
+    .stat-number {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #FFD700, #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 1.2rem;
+      color: #a0bcdd;
+      margin-top: 12px;
+    }
+
+    /* ========== ABOUT PREVIEW BOX ========== */
+    .about-preview-box {
+      background: rgba(12, 20, 30, 0.5);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,215,0,0.25);
+      border-radius: 48px;
+      padding: 64px 60px;
+      text-align: center;
+    }
+
+    .about-preview-box h3 {
+      font-size: 2.6rem;
+      margin-bottom: 32px;
+      color: #FFD966;
+    }
+
+    .about-preview-box p {
+      font-size: 1.3rem;
+      color: #d0e0f5;
+      max-width: 950px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    .tag-container {
+      margin-top: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .premium-tag {
+      background: rgba(30, 144, 255, 0.12);
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #e0ecff;
+    }
+
+    /* ========== OWNER SECTION ========== */
+    .owner-section {
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .owner-card {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      background: rgba(30, 144, 255, 0.05);
+      border-radius: 40px;
+      padding: 40px 50px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .owner-avatar {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(145deg, #FFD700, #4a9eff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 800;
+      color: #080a0c;
+      box-shadow: 0 0 40px #1e90ff80, 0 10px 30px black;
+      border: 3px solid #FFD700;
+    }
+
+    .owner-info h4 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #FFD966;
+      margin-bottom: 10px;
+    }
+
+    .owner-info .owner-title {
+      font-size: 1.3rem;
+      color: #a0c8ff;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .owner-info p {
+      color: #d0e0f5;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .owner-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .owner-social a {
+      color: #FFD966;
+      font-size: 1.5rem;
+      transition: 0.2s;
+    }
+
+    .owner-social a:hover {
+      color: #4a9eff;
+      transform: scale(1.1);
+    }
+
+    /* ========== ABOUT / CONTACT / TERMS SECTIONS ========== */
+    .glass-panel {
+      background: rgba(12, 20, 30, 0.5);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 48px;
+      padding: 64px 64px;
+      box-shadow: 0 30px 50px #00000060;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      font-size: 1.3rem;
+      color: #d0e0f5;
+      line-height: 1.9;
+    }
+
+    .about-text strong {
+      color: #FFD966;
+    }
+
+    .contact-block {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+
+    .contact-block i {
+      color: #25D366;
+      font-size: 3.5rem;
+    }
+
+    /* ========== FOOTER ========== */
+    .premium-footer {
+      background: rgba(8, 14, 20, 0.75);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 60px 0 40px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 clamp(32px, 8vw, 80px);
+    }
+
+    .footer-brand h3 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #FFD700, #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand p {
+      color: #9bb5d4;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links h4 {
+      color: #FFD966;
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      color: #b0c8e5;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .footer-links a:hover {
+      color: #FFD700;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 48px;
+      margin-top: 48px;
+      border-top: 1px solid rgba(255,215,0,0.1);
+      color: #7a96b8;
+      max-width: 1500px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(32px, 8vw, 80px);
+      padding-right: clamp(32px, 8vw, 80px);
+    }
+
+    /* ========== DETAIL PAGE ========== */
+    .detail-page-view {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 24px;
+    }
+
+    .detail-card {
+      background: rgba(12, 20, 30, 0.6);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,215,0,0.3);
+      border-radius: 56px;
+      padding: 64px 56px;
+    }
+
+    .detail-logo {
+      font-size: 7rem;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .detail-title {
+      font-size: 4.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .detail-desc {
+      background: #0c1620cc;
+      padding: 44px;
+      border-radius: 40px;
+      border-left: 8px solid #FFD700;
+      margin: 40px 0;
+      font-size: 1.3rem;
+      line-height: 1.9;
+    }
+
+    .order-wa-btn {
+      display: inline-block;
+      background: #0f1e2c;
+      border: 2px solid #25D366;
+      color: white;
+      padding: 24px 56px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 0 40px #1e90ff66;
+      transition: 0.2s;
+    }
+
+    .order-wa-btn i {
+      margin-right: 18px;
+      color: #25D366;
+    }
+
+    /* ========== UTILITIES ========== */
+    .hidden-page {
+      display: none !important;
+    }
+
+    .back-link {
+      color: #FFD966;
+      margin-top: 36px;
+      display: inline-block;
+      font-weight: 500;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1400px) {
+      .tools-grid { grid-template-columns: repeat(3, 300px); }
+    }
+    @media (max-width: 1050px) {
+      .tools-grid { grid-template-columns: repeat(2, 300px); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+      .owner-card { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 700px) {
+      .tools-grid { grid-template-columns: 1fr; }
+      .tool-card { width: 100%; max-width: 350px; margin: 0 auto; }
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+      .glass-panel { padding: 40px 28px; }
+      .about-preview-box { padding: 48px 32px; }
+    }
+
+    .si { color: #e0ecff; }
+    .tool-card:hover .si { color: white; }
+    .fa-infinity { color: #FFD966; }
+  </style>
+</head>
+<body>
+  <!-- LOADING -->
+  <div id="global-loader">
+    <div class="loader-content">
+      <div class="loader-logo">FAWAD DIGITAL HUB</div>
+      <div class="loader-sub">Premium Tools</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup-overlay" id="mainPopup">
+    <div class="popup-card">
+      <div class="popup-title">Fawad Digital Hub</div>
+      <div class="popup-message">Join our official WhatsApp community to stay updated with the latest premium tools, exclusive offers, and digital resources.</div>
+      <button class="popup-btn" id="popupWaBtn"><i class="fab fa-whatsapp"></i> Join WhatsApp Group</button>
+      <div class="popup-close" id="closePopup">✕ Close</div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="sidebar" id="sidebar">
+    <ul class="sidebar-menu">
+      <li><a href="#" data-nav="dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+      <li><a href="#" data-nav="about"><i class="fas fa-building"></i> About Us</a></li>
+      <li><a href="#" data-nav="contact"><i class="fas fa-address-card"></i> Contact Us</a></li>
+      <li><a href="#" data-nav="terms"><i class="fas fa-shield-alt"></i> Terms & Conditions</a></li>
+    </ul>
+  </div>
+
+  <!-- MENU TOGGLE -->
+  <div class="menu-toggle-btn" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-content">
+    <!-- DASHBOARD -->
+    <div id="dashboard-view">
+      <!-- Hero -->
+      <section class="full-width" style="padding-bottom: 60px;">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1>Fawad<br>Digital Hub</h1>
+            <div class="hero-desc">Premium Digital Tools • Minimal Cost • Maximum Power</div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+              <span style="background: #1e90ff20; padding: 14px 32px; border-radius: 50px; border: 1px solid gold; font-size: 1.1rem;">✨ 700+ Premium Tools</span>
+              <span style="background: #1e90ff20; padding: 14px 32px; border-radius: 50px; border: 1px solid gold; font-size: 1.1rem;">🔒 100% Secure Access</span>
+            </div>
+          </div>
+          <div class="hero-right">
+            <img src="https://i.ibb.co/r2YsmxHk/quality-restoration-20260415213828887.jpg" alt="Fawad Digital Hub Banner">
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools Section -->
+      <section class="full-width">
+        <div class="section-header">
+          <h2 class="section-title">Our Premium Tools</h2>
+          <p style="color: #a0bcdd; margin-top: 20px; font-size: 1.3rem;">Access 700+ world-class digital tools at minimal cost</p>
+        </div>
+        <div class="tools-wrapper">
+          <div class="tools-grid" id="toolsGridContainer"></div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us Section -->
+      <section class="full-width">
+        <div class="section-header">
+          <h2 class="section-title">Why Choose Fawad Digital Hub</h2>
+          <p style="color: #a0bcdd; margin-top: 20px; font-size: 1.3rem;">The premium choice for creators, entrepreneurs, and digital professionals</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>100% Secure & Verified</h3>
+            <p>All accounts are verified, private, and encrypted. Your data security is our top priority with enterprise-grade protection.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Instant Delivery</h3>
+            <p>Get access to your premium tools within minutes. Fast, seamless, and hassle-free activation process.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-headset"></i></div>
+            <h3>24/7 Premium Support</h3>
+            <p>Our dedicated support team is available round the clock via WhatsApp to assist you with any queries.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-tags"></i></div>
+            <h3>Minimal Cost, Maximum Value</h3>
+            <p>Save up to 80% compared to official subscriptions. Premium tools accessible to everyone.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+            <h3>Lifetime & Renewable Plans</h3>
+            <p>Choose from flexible plans including lifetime access and affordable renewable subscriptions.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-users"></i></div>
+            <h3>Trusted by 7000+ Users</h3>
+            <p>Join a growing community of satisfied creators, students, and professionals worldwide.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="full-width">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">700+</div>
+            <div class="stat-label">Premium Tools</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">7000+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support Available</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Secure & Private</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Preview Box -->
+      <section class="full-width">
+        <div class="about-preview-box">
+          <h3>Fawad Digital Hub — Premium Digital Ecosystem</h3>
+          <p>
+            We are a premier digital platform providing exclusive, verified access to the world's most powerful creative, AI, and productivity tools. 
+            Our mission is to democratize premium software, making innovation accessible to creators, entrepreneurs, and students worldwide — at minimal cost.
+            Every subscription is private, encrypted, and backed by dedicated 24/7 support.
+          </p>
+          <div class="tag-container">
+            <span class="premium-tag">Adobe Creative Cloud</span>
+            <span class="premium-tag">AI & Machine Learning</span>
+            <span class="premium-tag">Envato Elements</span>
+            <span class="premium-tag">Canva Pro</span>
+            <span class="premium-tag">Video Editing</span>
+            <span class="premium-tag">SEO & Marketing</span>
+            <span class="premium-tag">Productivity</span>
+            <span class="premium-tag">Design Resources</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TOOL DETAIL PAGE -->
+    <div id="tool-detail-view" class="detail-page-view hidden-page">
+      <div class="detail-card" id="detailContent"></div>
+      <div style="text-align:center;"><a href="#" id="backFromDetail" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about-view" class="full-width hidden-page">
+      <div class="glass-panel">
+        <h2 class="section-title" style="margin-bottom: 48px;">About Fawad Digital Hub</h2>
+        <div class="about-text">
+          <p style="font-size: 1.8rem; margin-bottom: 32px;"><strong>What is Fawad Digital Hub?</strong></p>
+          <p>Fawad Digital Hub is a premium digital ecosystem providing exclusive, verified access to 700+ world-class creative, AI, and productivity tools — at minimal cost. We serve creators, entrepreneurs, agencies, and students who demand professional-grade resources without the premium price tag.</p>
+          <br>
+          <p><strong>🚀 Mission:</strong> To democratize access to premium software and digital assets, empowering innovation worldwide through trust, transparency, and exceptional service.</p>
+          <br>
+          <p><strong>💎 خدمات (Services):</strong> We offer verified accounts, shared access, and lifetime deals for 700+ tools including Adobe Creative Cloud, AI platforms, Envato Elements, Canva Pro, and more. Every subscription is private, encrypted, and backed by dedicated support.</p>
+          
+          <!-- OWNER SECTION - NEW ADDITION -->
+          <div class="owner-section">
+            <h3 style="font-size: 2rem; margin-bottom: 40px; color: #FFD966;">👑 Founder & Visionary</h3>
+            <div class="owner-card">
+              <div class="owner-avatar">FM</div>
+              <div class="owner-info">
+                <h4>Fawad Malik</h4>
+                <div class="owner-title">Founder & CEO • Nova Agency</div>
+                <p>
+                  A visionary digital entrepreneur with over 5+ years of experience in the tech industry. Fawad Malik is the driving force behind Fawad Digital Hub and the founder of Nova Agency — a premier digital solutions company. His mission is to make premium digital tools accessible to everyone, empowering creators, businesses, and students worldwide.
+                </p>
+                <p>
+                  Under his leadership, Fawad Digital Hub has grown to serve over 7,000+ happy customers across the globe, providing affordable access to 700+ premium tools. His dedication to quality, security, and customer satisfaction has made Fawad Digital Hub a trusted name in the digital ecosystem.
+                </p>
+                <div class="owner-social">
+                  <a href="#"><i class="fab fa-linkedin"></i></a>
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+                  <a href="#"><i class="fab fa-facebook"></i></a>
+                  <a href="https://wa.me/923137583046"><i class="fab fa-whatsapp"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact-view" class="full-width hidden-page">
+      <div class="glass-panel">
+        <h2 class="section-title" style="margin-bottom: 48px;">Contact Us</h2>
+        <div class="contact-block">
+          <i class="fab fa-whatsapp"></i>
+          <a href="https://wa.me/923137583046" style="color:white; text-decoration:none;">+92 313 7583046</a>
+        </div>
+        <p style="margin-top: 44px; font-size: 1.3rem;">Available 24/7 for inquiries. Clean, premium support.</p>
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section id="terms-view" class="full-width hidden-page">
+      <div class="glass-panel">
+        <h2 class="section-title" style="margin-bottom: 48px;">Terms & Privacy</h2>
+        <div class="about-text">
+          <p>🔐 <strong>100% secure services.</strong> All subscriptions are private and encrypted. Customer data is never shared or sold.</p>
+          <p>📜 <strong>Private subscriptions:</strong> Each account is verified and delivered under fair use / educational licensing where applicable.</p>
+          <p>⚖️ By using Fawad Digital Hub services, you agree to our professional code of conduct and terms of service. We prioritize trust, compliance, and long-term relationships.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="premium-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Fawad Digital Hub</h3>
+          <p>Premium Digital Tools • Minimal Cost • Maximum Power</p>
+          <p style="margin-top: 20px;"><i class="fas fa-map-marker-alt" style="color: #FFD966; margin-right: 10px;"></i> Serving Creators Worldwide</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" data-nav="dashboard">Dashboard</a></li>
+            <li><a href="#" data-nav="about">About Us</a></li>
+            <li><a href="#" data-nav="contact">Contact</a></li>
+            <li><a href="#" data-nav="terms">Terms & Privacy</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Premium Tools</h4>
+          <ul>
+            <li><a href="#">Adobe Suite</a></li>
+            <li><a href="#">AI Tools</a></li>
+            <li><a href="#">Design Resources</a></li>
+            <li><a href="#">Video & Audio</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://wa.me/923137583046"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+            <li><a href="#"><i class="fab fa-telegram"></i> Telegram</a></li>
+            <li><a href="#"><i class="far fa-envelope"></i> Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Fawad Digital Hub. All rights reserved. | Premium Digital Tools Ecosystem</p>
+        <p style="margin-top: 16px; font-size: 1rem;">🔒 100% Secure • Private Subscriptions • Encrypted Data • Trusted by 7000+ Users</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      const toolsData = [
+        { name: "ChatGPT", icon: "si-openai", desc: "Advanced AI assistant. GPT-4, vision, plugins." },
+        { name: "Gemini", icon: "si-google", desc: "Google DeepMind multimodal AI." },
+        { name: "Canva", icon: "si-canva", desc: "Professional design suite." },
+        { name: "CapCut", icon: "si-capcut", desc: "AI video editor, auto captions." },
+        { name: "Photoshop", icon: "si-adobephotoshop", desc: "Industry photo editing." },
+        { name: "Premiere Pro", icon: "si-adobepremierepro", desc: "Pro video editing." },
+        { name: "After Effects", icon: "si-adobeaftereffects", desc: "Motion graphics & VFX." },
+        { name: "Envato", icon: "si-envato", desc: "Unlimited creative assets." },
+        { name: "Freepik", icon: "si-freepik", desc: "Vectors, PSDs, icons." },
+        { name: "Grammarly", icon: "si-grammarly", desc: "AI writing assistant." },
+        { name: "Quillbot", icon: "si-quillbot", desc: "Paraphrasing tool." },
+        { name: "Netflix", icon: "si-netflix", desc: "Premium UHD streaming." },
+        { name: "Spotify", icon: "si-spotify", desc: "Ad-free music." },
+        { name: "YouTube Premium", icon: "si-youtube", desc: "Background play, no ads." },
+        { name: "Figma", icon: "si-figma", desc: "Collaborative UI design." },
+        { name: "Notion AI", icon: "si-notion", desc: "AI workspace." },
+        { name: "MidJourney", icon: "fa-solid fa-palette", desc: "AI art generation." },
+        { name: "Leonardo AI", icon: "fa-solid fa-bolt", desc: "Game assets, image gen." },
+        { name: "Runway ML", icon: "fa-solid fa-video", desc: "AI video tools." },
+        { name: "Jasper", icon: "si-jasper", desc: "AI copywriting." },
+        { name: "Copy.ai", icon: "fa-regular fa-copy", desc: "Marketing copy." },
+        { name: "SEMrush", icon: "si-semrush", desc: "SEO toolkit." },
+        { name: "Ahrefs", icon: "si-ahrefs", desc: "Backlink analysis." }
+      ];
+
+      const body = document.body;
+      const loader = document.getElementById('global-loader');
+      const popup = document.getElementById('mainPopup');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const menuToggle = document.getElementById('menuToggle');
+      
+      const dashboardView = document.getElementById('dashboard-view');
+      const detailView = document.getElementById('tool-detail-view');
+      const aboutView = document.getElementById('about-view');
+      const contactView = document.getElementById('contact-view');
+      const termsView = document.getElementById('terms-view');
+      const detailContent = document.getElementById('detailContent');
+      
+      const allViews = [dashboardView, detailView, aboutView, contactView, termsView];
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          body.classList.add('loaded');
+          setTimeout(() => popup.classList.add('show'), 500);
+        }, 1800);
+      });
+
+      document.getElementById('popupWaBtn').addEventListener('click', () => {
+        window.open('https://chat.whatsapp.com/HfBmNRDGEf7BG5r2c70LFi?mode=gi_t', '_blank');
+      });
+      document.getElementById('closePopup').addEventListener('click', () => popup.classList.remove('show'));
+
+      menuToggle.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+      });
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      });
+
+      function closeSidebar() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+      }
+
+      function showView(viewId) {
+        allViews.forEach(v => v.classList.add('hidden-page'));
+        if (viewId === 'dashboard') dashboardView.classList.remove('hidden-page');
+        else if (viewId === 'about') aboutView.classList.remove('hidden-page');
+        else if (viewId === 'contact') contactView.classList.remove('hidden-page');
+        else if (viewId === 'terms') termsView.classList.remove('hidden-page');
+        closeSidebar();
+        window.scrollTo(0,0);
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showView(link.dataset.nav);
+        });
+      });
+
+      const grid = document.getElementById('toolsGridContainer');
+      function renderGrid() {
+        let html = '';
+        toolsData.forEach(t => {
+          const iconHtml = t.icon.startsWith('si-') ? `<i class="si ${t.icon}"></i>` : `<i class="${t.icon}"></i>`;
+          html += `<div class="tool-card" data-tool='${JSON.stringify(t).replace(/'/g, "&apos;")}'>
+            <div class="tool-logo">${iconHtml}</div>
+            <div class="tool-name">${t.name}</div>
+          </div>`;
+        });
+        html += `<div class="tool-card more-card"><div class="tool-logo"><i class="fas fa-infinity"></i></div><div class="tool-name">+ Many More</div></div>`;
+        grid.innerHTML = html;
+        
+        document.querySelectorAll('.tool-card[data-tool]').forEach(card => {
+          card.addEventListener('click', function() {
+            const tool = JSON.parse(this.dataset.tool);
+            const encoded = encodeURIComponent(tool.name);
+            const wa = `https://wa.me/923137583046?text=I%20want%20to%20buy%20${encoded}`;
+            const iconHtml = tool.icon.startsWith('si-') ? `<i class="si ${tool.icon}" style="font-size:6rem;"></i>` : `<i class="${tool.icon}" style="font-size:6rem;"></i>`;
+            
+            detailContent.innerHTML = `
+              <div class="detail-logo">${iconHtml}</div>
+              <div class="detail-title" style="background:linear-gradient(145deg,#FFD700,#fff); -webkit-background-clip:text; background-clip:text; color:transparent;">${tool.name}</div>
+              <div class="detail-desc">
+                <p style="font-size:2rem; margin-bottom:24px;">✨ Professional ${tool.name}</p>
+                <p><strong>Features:</strong> Premium full access, latest updates.</p>
+                <p><strong>Benefits:</strong> ${tool.desc}</p>
+                <p><strong>Use cases:</strong> Creative, AI, productivity, business.</p>
+              </div>
+              <div style="text-align:center;">
+                <a href="${wa}" target="_blank" class="order-wa-btn"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+              </div>
+            `;
+            allViews.forEach(v => v.classList.add('hidden-page'));
+            detailView.classList.remove('hidden-page');
+            window.scrollTo(0,0);
+          });
+        });
+      }
+      renderGrid();
+
+      document.getElementById('backFromDetail').addEventListener('click', (e) => {
+        e.preventDefault();
+        allViews.forEach(v => v.classList.add('hidden-page'));
+        dashboardView.classList.remove('hidden-page');
+      });
+
+      document.querySelectorAll('.footer-links a[data-nav]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showView(link.dataset.nav);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
